@@ -1,0 +1,14 @@
+# Build output
+bin/batch_image_pipeline
+*.o
+
+# Generated dataset and results are large; keep a small sample only (see README).
+data/input/*.png
+data/output/*.png
+
+# Keep directory placeholders
+!**/.gitkeep
+
+# OS / editor cruft
+.DS_Store
+*.swp

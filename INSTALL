@@ -1,0 +1,45 @@
+INSTALL — CUDA at Scale: Batch Image Edge-Detection Pipeline
+============================================================
+
+Prerequisites
+-------------
+- An NVIDIA GPU with the CUDA Toolkit (>= 11.0) installed. The Coursera
+  course lab environment already provides this at /usr/local/cuda.
+- The CUDA NPP libraries (shipped with the CUDA Toolkit).
+- FreeImage development files.
+- Python 3 with Pillow (only needed to generate the sample dataset).
+
+Linux (Ubuntu / Debian, and the Coursera lab)
+----------------------------------------------
+1. Install FreeImage and Python imaging support:
+
+       sudo apt-get update
+       sudo apt-get install -y libfreeimage-dev python3-pip
+       pip3 install pillow
+
+   (In the Coursera lab these are typically already available; if pip is
+   restricted, the dataset can be copied in from elsewhere instead.)
+
+2. Build the project from the repository root:
+
+       make
+
+   If nvcc is not on the default path, point the Makefile at it:
+
+       make NVCC=/usr/local/cuda/bin/nvcc CUDA_PATH=/usr/local/cuda
+
+3. Generate the dataset and run everything with the helper script:
+
+       ./run.sh
+
+   This builds, creates ~300 sample images, processes them on the GPU, and
+   writes a log to proof/run_log.txt.
+
+Manual run (without run.sh)
+---------------------------
+       python3 scripts/generate_dataset.py --count 300 --output data/input
+       ./bin/batch_image_pipeline --input data/input --output data/output --op edges
+
+Cleaning
+--------
+       make clean        # remove the built binary
